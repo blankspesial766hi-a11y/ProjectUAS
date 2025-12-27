@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8eab22c9c85a3e30b116f44c0641069a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+position: fixed;
+bottom: 30px;
+left: 30px;
+width: 230px;
+background: white;
+border: 2px solid grey;
+z-index:9999;
+font-size:14px;
+padding:10px;">
+<b>Legenda Klasifikasi Harga</b><br><br>
+<span style="color:green;">●</span> Murah<br>
+<span style="color:orange;">●</span> Menengah<br>
+<span style="color:red;">●</span> Mahal
+</div>
+    
+            <div class="folium-map" id="map_8eab22c9c85a3e30b116f44c0641069a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8eab22c9c85a3e30b116f44c0641069a = L.map(
+                "map_8eab22c9c85a3e30b116f44c0641069a",
+                {
+                    center: [-6.93, 107.6],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_fc62fdb0929b5c48fd1039ec39c1da68 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_fc62fdb0929b5c48fd1039ec39c1da68.addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+        
+    
+            var feature_group_69ed7bc1d9451ca3f9de43d6cd80933d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_46e73e3afe577c8c3f8691091b915177 = L.circleMarker(
+                [-6.91505895, 107.7211914],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_69ed7bc1d9451ca3f9de43d6cd80933d);
+        
+    
+        var popup_e1813331daad5259b860205719dc5552 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c41d94714dc8f8826ba446916ff16f77 = $(`<div id="html_c41d94714dc8f8826ba446916ff16f77" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 62.0 m²<br>     <b>Luas Tanah:</b> 62.0 m²<br>     <b>Harga:</b> Rp 300,000,000<br>     <b>Kategori:</b> Murah     </div>`)[0];
+                popup_e1813331daad5259b860205719dc5552.setContent(html_c41d94714dc8f8826ba446916ff16f77);
+            
+        
+
+        circle_marker_46e73e3afe577c8c3f8691091b915177.bindPopup(popup_e1813331daad5259b860205719dc5552)
+        ;
+
+        
+    
+    
+            feature_group_69ed7bc1d9451ca3f9de43d6cd80933d.addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+        
+    
+            var feature_group_035c27189d05047d6e94596db759779e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_9a78c23ae4b69dfe3c679b7347f6a781 = L.circleMarker(
+                [-6.9815914, 107.8327237],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_035c27189d05047d6e94596db759779e);
+        
+    
+        var popup_a772e35a376c83bf871d33981af9ed55 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e8e224a36c9f4bcb6b3adc007e2ac20a = $(`<div id="html_e8e224a36c9f4bcb6b3adc007e2ac20a" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 1.0<br>     <b>Luas Bangunan:</b> 42.0 m²<br>     <b>Luas Tanah:</b> 72.0 m²<br>     <b>Harga:</b> Rp 227,000,000<br>     <b>Kategori:</b> Menengah     </div>`)[0];
+                popup_a772e35a376c83bf871d33981af9ed55.setContent(html_e8e224a36c9f4bcb6b3adc007e2ac20a);
+            
+        
+
+        circle_marker_9a78c23ae4b69dfe3c679b7347f6a781.bindPopup(popup_a772e35a376c83bf871d33981af9ed55)
+        ;
+
+        
+    
+    
+            var circle_marker_1df93b631217ffc53115444859386dfc = L.circleMarker(
+                [-6.7347611, 107.437824],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_035c27189d05047d6e94596db759779e);
+        
+    
+        var popup_3d99ef68e69ae7fe8c65b74638b80eaf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9bd42275fc3a35e007567bf7f4c47cf5 = $(`<div id="html_9bd42275fc3a35e007567bf7f4c47cf5" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 150.0 m²<br>     <b>Luas Tanah:</b> 270.0 m²<br>     <b>Harga:</b> Rp 250,000,000<br>     <b>Kategori:</b> Menengah     </div>`)[0];
+                popup_3d99ef68e69ae7fe8c65b74638b80eaf.setContent(html_9bd42275fc3a35e007567bf7f4c47cf5);
+            
+        
+
+        circle_marker_1df93b631217ffc53115444859386dfc.bindPopup(popup_3d99ef68e69ae7fe8c65b74638b80eaf)
+        ;
+
+        
+    
+    
+            var circle_marker_3271e14acb766efdb0e8f92747d8ae21 = L.circleMarker(
+                [-7.0761161, 107.6400894],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_035c27189d05047d6e94596db759779e);
+        
+    
+        var popup_2e326afa21886e18da830d635e7dafbe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d6c347395fa650a7f4ddc8cc827af27 = $(`<div id="html_1d6c347395fa650a7f4ddc8cc827af27" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 42.0 m²<br>     <b>Luas Tanah:</b> 70.0 m²<br>     <b>Harga:</b> Rp 285,000,000<br>     <b>Kategori:</b> Menengah     </div>`)[0];
+                popup_2e326afa21886e18da830d635e7dafbe.setContent(html_1d6c347395fa650a7f4ddc8cc827af27);
+            
+        
+
+        circle_marker_3271e14acb766efdb0e8f92747d8ae21.bindPopup(popup_2e326afa21886e18da830d635e7dafbe)
+        ;
+
+        
+    
+    
+            feature_group_035c27189d05047d6e94596db759779e.addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+        
+    
+            var feature_group_f5db37dc2e76cc77d958568927da61e8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_6d79721fc4d69fdf1fac96db43f5c6a3 = L.circleMarker(
+                [-6.8436, 107.4784],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_4dd4c20c5804ca20757847567c5ecba3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3ed3952972c2d87faceb0a7281ee69e6 = $(`<div id="html_3ed3952972c2d87faceb0a7281ee69e6" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 50.0 m²<br>     <b>Luas Tanah:</b> 72.0 m²<br>     <b>Harga:</b> Rp 1,600,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_4dd4c20c5804ca20757847567c5ecba3.setContent(html_3ed3952972c2d87faceb0a7281ee69e6);
+            
+        
+
+        circle_marker_6d79721fc4d69fdf1fac96db43f5c6a3.bindPopup(popup_4dd4c20c5804ca20757847567c5ecba3)
+        ;
+
+        
+    
+    
+            var circle_marker_a63d651d1f5efa8d50ea91bef5a20e30 = L.circleMarker(
+                [-6.8032279, 107.5818041],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_3a3a4b6cefcf7b6f50e751a57275f4d4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92ab57499b8adb72a771ede0d6f519f0 = $(`<div id="html_92ab57499b8adb72a771ede0d6f519f0" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 80.0 m²<br>     <b>Luas Tanah:</b> 70.0 m²<br>     <b>Harga:</b> Rp 850,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_3a3a4b6cefcf7b6f50e751a57275f4d4.setContent(html_92ab57499b8adb72a771ede0d6f519f0);
+            
+        
+
+        circle_marker_a63d651d1f5efa8d50ea91bef5a20e30.bindPopup(popup_3a3a4b6cefcf7b6f50e751a57275f4d4)
+        ;
+
+        
+    
+    
+            var circle_marker_624434ea60c6f654ff279ffb27b8c1dd = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_f53d1195f6ce04911cf272c3d7165431 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74a336923ff913c7b63047bc870d3aa4 = $(`<div id="html_74a336923ff913c7b63047bc870d3aa4" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 70.0 m²<br>     <b>Luas Tanah:</b> 60.0 m²<br>     <b>Harga:</b> Rp 875,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_f53d1195f6ce04911cf272c3d7165431.setContent(html_74a336923ff913c7b63047bc870d3aa4);
+            
+        
+
+        circle_marker_624434ea60c6f654ff279ffb27b8c1dd.bindPopup(popup_f53d1195f6ce04911cf272c3d7165431)
+        ;
+
+        
+    
+    
+            var circle_marker_6592431d6db11745923734d4f2ed06fc = L.circleMarker(
+                [-6.9939446, 107.6437004],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_ac794666a5093452dcf73246dcafa776 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c378ac839fe5e86121087d1d984c11b6 = $(`<div id="html_c378ac839fe5e86121087d1d984c11b6" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 94.0 m²<br>     <b>Luas Tanah:</b> 90.0 m²<br>     <b>Harga:</b> Rp 1,750,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_ac794666a5093452dcf73246dcafa776.setContent(html_c378ac839fe5e86121087d1d984c11b6);
+            
+        
+
+        circle_marker_6592431d6db11745923734d4f2ed06fc.bindPopup(popup_ac794666a5093452dcf73246dcafa776)
+        ;
+
+        
+    
+    
+            var circle_marker_2f0470d8cd976c69a5a8ff98a1baf7d2 = L.circleMarker(
+                [-6.9470362, 107.5962714],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_6e1993a1778c08f546d4e5b85aa2d1bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e807b91dbe9ec75378ad467e8d2815e2 = $(`<div id="html_e807b91dbe9ec75378ad467e8d2815e2" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 300.0 m²<br>     <b>Luas Tanah:</b> 200.0 m²<br>     <b>Harga:</b> Rp 4,900,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_6e1993a1778c08f546d4e5b85aa2d1bc.setContent(html_e807b91dbe9ec75378ad467e8d2815e2);
+            
+        
+
+        circle_marker_2f0470d8cd976c69a5a8ff98a1baf7d2.bindPopup(popup_6e1993a1778c08f546d4e5b85aa2d1bc)
+        ;
+
+        
+    
+    
+            var circle_marker_8e27928e0431e194e1728d002e358b31 = L.circleMarker(
+                [-6.95283425, 107.6981148],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_3647648087c3c6cebe5500c1bf12cec8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f0b5ab73df27239c90310d8ef5ed064d = $(`<div id="html_f0b5ab73df27239c90310d8ef5ed064d" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 169.0 m²<br>     <b>Luas Tanah:</b> 240.0 m²<br>     <b>Harga:</b> Rp 5,200,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_3647648087c3c6cebe5500c1bf12cec8.setContent(html_f0b5ab73df27239c90310d8ef5ed064d);
+            
+        
+
+        circle_marker_8e27928e0431e194e1728d002e358b31.bindPopup(popup_3647648087c3c6cebe5500c1bf12cec8)
+        ;
+
+        
+    
+    
+            var circle_marker_e57d6c44d4c85f5687c3cf2544c0a153 = L.circleMarker(
+                [-6.9343483, 107.6262185],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_7b7ac4476abbe36ca03a519dcf1702f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a2cdfb365a576aab5bf159e22fe20b0b = $(`<div id="html_a2cdfb365a576aab5bf159e22fe20b0b" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 170.0 m²<br>     <b>Luas Tanah:</b> 100.0 m²<br>     <b>Harga:</b> Rp 2,450,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_7b7ac4476abbe36ca03a519dcf1702f3.setContent(html_a2cdfb365a576aab5bf159e22fe20b0b);
+            
+        
+
+        circle_marker_e57d6c44d4c85f5687c3cf2544c0a153.bindPopup(popup_7b7ac4476abbe36ca03a519dcf1702f3)
+        ;
+
+        
+    
+    
+            var circle_marker_31d02cdb46e247a5d50de0c4c3a9ba12 = L.circleMarker(
+                [-6.93971285, 107.6137969],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_fe87e481205cedd07e2997c2e99d265a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90c76935d87ada9e200e33703b06c480 = $(`<div id="html_90c76935d87ada9e200e33703b06c480" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 165.0 m²<br>     <b>Luas Tanah:</b> 137.0 m²<br>     <b>Harga:</b> Rp 2,350,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_fe87e481205cedd07e2997c2e99d265a.setContent(html_90c76935d87ada9e200e33703b06c480);
+            
+        
+
+        circle_marker_31d02cdb46e247a5d50de0c4c3a9ba12.bindPopup(popup_fe87e481205cedd07e2997c2e99d265a)
+        ;
+
+        
+    
+    
+            var circle_marker_1280ecb3b7c98a913985e23229716f6b = L.circleMarker(
+                [-6.93193445, 107.5550533],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_d932d069ca68e97d7c94800bbe048a0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e99e8afa8607517f833905553cdba9f8 = $(`<div id="html_e99e8afa8607517f833905553cdba9f8" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 200.0 m²<br>     <b>Luas Tanah:</b> 155.0 m²<br>     <b>Harga:</b> Rp 2,750,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_d932d069ca68e97d7c94800bbe048a0c.setContent(html_e99e8afa8607517f833905553cdba9f8);
+            
+        
+
+        circle_marker_1280ecb3b7c98a913985e23229716f6b.bindPopup(popup_d932d069ca68e97d7c94800bbe048a0c)
+        ;
+
+        
+    
+    
+            var circle_marker_4b1e902b63df77bd30e91e2fc31df700 = L.circleMarker(
+                [-6.8863341, 107.6289798],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_03b9c11d962884070e818d707f2e006a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f022bd41bfc740e21fdc1f4b4119e28 = $(`<div id="html_5f022bd41bfc740e21fdc1f4b4119e28" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 280.0 m²<br>     <b>Luas Tanah:</b> 180.0 m²<br>     <b>Harga:</b> Rp 3,500,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_03b9c11d962884070e818d707f2e006a.setContent(html_5f022bd41bfc740e21fdc1f4b4119e28);
+            
+        
+
+        circle_marker_4b1e902b63df77bd30e91e2fc31df700.bindPopup(popup_03b9c11d962884070e818d707f2e006a)
+        ;
+
+        
+    
+    
+            var circle_marker_6095f06d96e6188a09897ae64de2a5b6 = L.circleMarker(
+                [-6.90614425, 107.5713317],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_7e728d18d52d27c5c4f8ab0bad3c4e5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d58689e1b13d30f1ef953c6f8af39e9 = $(`<div id="html_8d58689e1b13d30f1ef953c6f8af39e9" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 78.0 m²<br>     <b>Luas Tanah:</b> 52.0 m²<br>     <b>Harga:</b> Rp 1,020,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_7e728d18d52d27c5c4f8ab0bad3c4e5e.setContent(html_8d58689e1b13d30f1ef953c6f8af39e9);
+            
+        
+
+        circle_marker_6095f06d96e6188a09897ae64de2a5b6.bindPopup(popup_7e728d18d52d27c5c4f8ab0bad3c4e5e)
+        ;
+
+        
+    
+    
+            var circle_marker_0ae682b1e86dc8ec31fc10b2449ed5c1 = L.circleMarker(
+                [-6.9669352, 107.5783375],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_da17b0a9f59da0a513e1d1e0f12da096 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e3e33dfd6eddbced8f5f5e88fa0f0b59 = $(`<div id="html_e3e33dfd6eddbced8f5f5e88fa0f0b59" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 160.0 m²<br>     <b>Luas Tanah:</b> 105.0 m²<br>     <b>Harga:</b> Rp 920,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_da17b0a9f59da0a513e1d1e0f12da096.setContent(html_e3e33dfd6eddbced8f5f5e88fa0f0b59);
+            
+        
+
+        circle_marker_0ae682b1e86dc8ec31fc10b2449ed5c1.bindPopup(popup_da17b0a9f59da0a513e1d1e0f12da096)
+        ;
+
+        
+    
+    
+            var circle_marker_25d2a04a2835c0264511acb40e68aab5 = L.circleMarker(
+                [-6.93232645, 107.5907474],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_c263d1b1e9aa8d400260515c54c4a180 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59203d1847360a3083188be9cec6da0c = $(`<div id="html_59203d1847360a3083188be9cec6da0c" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 120.0 m²<br>     <b>Luas Tanah:</b> 180.0 m²<br>     <b>Harga:</b> Rp 3,500,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_c263d1b1e9aa8d400260515c54c4a180.setContent(html_59203d1847360a3083188be9cec6da0c);
+            
+        
+
+        circle_marker_25d2a04a2835c0264511acb40e68aab5.bindPopup(popup_c263d1b1e9aa8d400260515c54c4a180)
+        ;
+
+        
+    
+    
+            var circle_marker_495561a7260cab2d23114caf531c2ff2 = L.circleMarker(
+                [-6.9535356, 107.6752098],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_27421210d8f56d2688c7ff74fcfd71b5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c21687d36a3b9cdfdfc4db4c836333fb = $(`<div id="html_c21687d36a3b9cdfdfc4db4c836333fb" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 140.0 m²<br>     <b>Luas Tanah:</b> 168.0 m²<br>     <b>Harga:</b> Rp 1,340,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_27421210d8f56d2688c7ff74fcfd71b5.setContent(html_c21687d36a3b9cdfdfc4db4c836333fb);
+            
+        
+
+        circle_marker_495561a7260cab2d23114caf531c2ff2.bindPopup(popup_27421210d8f56d2688c7ff74fcfd71b5)
+        ;
+
+        
+    
+    
+            var circle_marker_17fdf9ae19ce37aa2fe766febd06642a = L.circleMarker(
+                [-6.9178562, 107.6598814],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_9ca14d93458e49042f7e696f7042b6e4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fb2b555b0ffd1ec3268a1c31c081e37d = $(`<div id="html_fb2b555b0ffd1ec3268a1c31c081e37d" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 212.0 m²<br>     <b>Luas Tanah:</b> 256.0 m²<br>     <b>Harga:</b> Rp 2,800,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_9ca14d93458e49042f7e696f7042b6e4.setContent(html_fb2b555b0ffd1ec3268a1c31c081e37d);
+            
+        
+
+        circle_marker_17fdf9ae19ce37aa2fe766febd06642a.bindPopup(popup_9ca14d93458e49042f7e696f7042b6e4)
+        ;
+
+        
+    
+    
+            var circle_marker_329b7bed6ce43ec598f95460c105a0d4 = L.circleMarker(
+                [-6.9529815, 107.630909],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_e1c4506e936897c49aa69158b94e491e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a828af550793da6debe917156126031d = $(`<div id="html_a828af550793da6debe917156126031d" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 200.0 m²<br>     <b>Luas Tanah:</b> 220.0 m²<br>     <b>Harga:</b> Rp 2,400,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_e1c4506e936897c49aa69158b94e491e.setContent(html_a828af550793da6debe917156126031d);
+            
+        
+
+        circle_marker_329b7bed6ce43ec598f95460c105a0d4.bindPopup(popup_e1c4506e936897c49aa69158b94e491e)
+        ;
+
+        
+    
+    
+            var circle_marker_5305ad74176477de0643a4d44814b284 = L.circleMarker(
+                [-6.863, 107.5881],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_2e4d2ee180f517ed9cab69dcaa9bbf61 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_226151bfc62097e1bbdd22bd9b4b4941 = $(`<div id="html_226151bfc62097e1bbdd22bd9b4b4941" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 5.0<br>     <b>Luas Bangunan:</b> 400.0 m²<br>     <b>Luas Tanah:</b> 600.0 m²<br>     <b>Harga:</b> Rp 9,000,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_2e4d2ee180f517ed9cab69dcaa9bbf61.setContent(html_226151bfc62097e1bbdd22bd9b4b4941);
+            
+        
+
+        circle_marker_5305ad74176477de0643a4d44814b284.bindPopup(popup_2e4d2ee180f517ed9cab69dcaa9bbf61)
+        ;
+
+        
+    
+    
+            var circle_marker_afe44a1cc0a8a1991c076c34dbff376f = L.circleMarker(
+                [-6.92144665, 107.6770159],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_b327a83c0bdafab36ece0304387fe329 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d340fab12bd22f001cb9d821312caba = $(`<div id="html_1d340fab12bd22f001cb9d821312caba" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 200.0 m²<br>     <b>Luas Tanah:</b> 120.0 m²<br>     <b>Harga:</b> Rp 985,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_b327a83c0bdafab36ece0304387fe329.setContent(html_1d340fab12bd22f001cb9d821312caba);
+            
+        
+
+        circle_marker_afe44a1cc0a8a1991c076c34dbff376f.bindPopup(popup_b327a83c0bdafab36ece0304387fe329)
+        ;
+
+        
+    
+    
+            var circle_marker_1a0e26c1f4165be7bb20d40511b79d13 = L.circleMarker(
+                [-6.88093335, 107.6139211],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_7700c4b4c2a387091dad0088b92c008e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fdc12ba4dd402c577dba76036a312ce1 = $(`<div id="html_fdc12ba4dd402c577dba76036a312ce1" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 350.0 m²<br>     <b>Luas Tanah:</b> 400.0 m²<br>     <b>Harga:</b> Rp 7,800,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_7700c4b4c2a387091dad0088b92c008e.setContent(html_fdc12ba4dd402c577dba76036a312ce1);
+            
+        
+
+        circle_marker_1a0e26c1f4165be7bb20d40511b79d13.bindPopup(popup_7700c4b4c2a387091dad0088b92c008e)
+        ;
+
+        
+    
+    
+            var circle_marker_ba51f2334c882559573178de57c9199e = L.circleMarker(
+                [-6.8923, 107.5909],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_4df5a86b25d74bf0e7b9caf050b33004 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_866d23491693cf9c8bd0fffb08e412fb = $(`<div id="html_866d23491693cf9c8bd0fffb08e412fb" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 5.0<br>     <b>Luas Bangunan:</b> 270.0 m²<br>     <b>Luas Tanah:</b> 580.0 m²<br>     <b>Harga:</b> Rp 4,900,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_4df5a86b25d74bf0e7b9caf050b33004.setContent(html_866d23491693cf9c8bd0fffb08e412fb);
+            
+        
+
+        circle_marker_ba51f2334c882559573178de57c9199e.bindPopup(popup_4df5a86b25d74bf0e7b9caf050b33004)
+        ;
+
+        
+    
+    
+            var circle_marker_59585196dd85d17e2d4fed18d94b0ec7 = L.circleMarker(
+                [-7.0162852, 107.8380716],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_0e7e74119c21094fd09e577abd5b90e6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ee5789c489a3edee639e30219965982e = $(`<div id="html_ee5789c489a3edee639e30219965982e" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 125.0 m²<br>     <b>Luas Tanah:</b> 96.0 m²<br>     <b>Harga:</b> Rp 1,490,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_0e7e74119c21094fd09e577abd5b90e6.setContent(html_ee5789c489a3edee639e30219965982e);
+            
+        
+
+        circle_marker_59585196dd85d17e2d4fed18d94b0ec7.bindPopup(popup_0e7e74119c21094fd09e577abd5b90e6)
+        ;
+
+        
+    
+    
+            var circle_marker_b97ca740389ba3c62f0d61a0a583fd70 = L.circleMarker(
+                [-6.8627967, 107.6093559],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_2712266781b4a56518d11cf8f70e6d72 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_11ec2b25b8d5339499e17b8e0e7ec63a = $(`<div id="html_11ec2b25b8d5339499e17b8e0e7ec63a" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 400.0 m²<br>     <b>Luas Tanah:</b> 500.0 m²<br>     <b>Harga:</b> Rp 5,000,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_2712266781b4a56518d11cf8f70e6d72.setContent(html_11ec2b25b8d5339499e17b8e0e7ec63a);
+            
+        
+
+        circle_marker_b97ca740389ba3c62f0d61a0a583fd70.bindPopup(popup_2712266781b4a56518d11cf8f70e6d72)
+        ;
+
+        
+    
+    
+            var circle_marker_cf5346eb1b847ee73040b57b76595d1d = L.circleMarker(
+                [-6.89851205, 107.6500771],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_0b0094873894e5a659f533de64315736 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_53314c9d94e5be2a10ed910d693119c8 = $(`<div id="html_53314c9d94e5be2a10ed910d693119c8" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 210.0 m²<br>     <b>Luas Tanah:</b> 157.0 m²<br>     <b>Harga:</b> Rp 1,750,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_0b0094873894e5a659f533de64315736.setContent(html_53314c9d94e5be2a10ed910d693119c8);
+            
+        
+
+        circle_marker_cf5346eb1b847ee73040b57b76595d1d.bindPopup(popup_0b0094873894e5a659f533de64315736)
+        ;
+
+        
+    
+    
+            var circle_marker_a9ff93a27122fc98aaf0988812ea7755 = L.circleMarker(
+                [-6.9427478, 107.75341],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_c3cb3f4ca0de577d8e8af7d3af44c99a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77b36705865c53cac16ae964f5575110 = $(`<div id="html_77b36705865c53cac16ae964f5575110" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 40.0 m²<br>     <b>Luas Tanah:</b> 75.0 m²<br>     <b>Harga:</b> Rp 470,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_c3cb3f4ca0de577d8e8af7d3af44c99a.setContent(html_77b36705865c53cac16ae964f5575110);
+            
+        
+
+        circle_marker_a9ff93a27122fc98aaf0988812ea7755.bindPopup(popup_c3cb3f4ca0de577d8e8af7d3af44c99a)
+        ;
+
+        
+    
+    
+            var circle_marker_4cae49d47345886d9b1f5539c69a77df = L.circleMarker(
+                [-6.9143518, 107.6024663],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_8f888da5d838a04733fced825c5a4fe5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4ffabfb07f01536e3b9fcd5072250d7 = $(`<div id="html_c4ffabfb07f01536e3b9fcd5072250d7" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 160.0 m²<br>     <b>Luas Tanah:</b> 207.0 m²<br>     <b>Harga:</b> Rp 2,750,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_8f888da5d838a04733fced825c5a4fe5.setContent(html_c4ffabfb07f01536e3b9fcd5072250d7);
+            
+        
+
+        circle_marker_4cae49d47345886d9b1f5539c69a77df.bindPopup(popup_8f888da5d838a04733fced825c5a4fe5)
+        ;
+
+        
+    
+    
+            var circle_marker_e4dbadc092611c985fca813d070b8550 = L.circleMarker(
+                [-6.90513575, 107.6166566],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_18fa9558bd9f900f5d6abbd4047a2868 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0cc0b4a343dec527b1dc8d99859f44f5 = $(`<div id="html_0cc0b4a343dec527b1dc8d99859f44f5" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 6.0<br>     <b>Luas Bangunan:</b> 250.0 m²<br>     <b>Luas Tanah:</b> 170.0 m²<br>     <b>Harga:</b> Rp 5,700,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_18fa9558bd9f900f5d6abbd4047a2868.setContent(html_0cc0b4a343dec527b1dc8d99859f44f5);
+            
+        
+
+        circle_marker_e4dbadc092611c985fca813d070b8550.bindPopup(popup_18fa9558bd9f900f5d6abbd4047a2868)
+        ;
+
+        
+    
+    
+            var circle_marker_e6c4a79e33c7494614be777ab6c62282 = L.circleMarker(
+                [-6.9053267, 107.7109547],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_027506837c28725a3526dec1413c2de8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a2b9b1b6103512355cce4e96cab0cea9 = $(`<div id="html_a2b9b1b6103512355cce4e96cab0cea9" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 100.0 m²<br>     <b>Luas Tanah:</b> 160.0 m²<br>     <b>Harga:</b> Rp 1,350,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_027506837c28725a3526dec1413c2de8.setContent(html_a2b9b1b6103512355cce4e96cab0cea9);
+            
+        
+
+        circle_marker_e6c4a79e33c7494614be777ab6c62282.bindPopup(popup_027506837c28725a3526dec1413c2de8)
+        ;
+
+        
+    
+    
+            var circle_marker_47ee556b690bbd5edb2cba97e6be89f5 = L.circleMarker(
+                [-6.8632231, 107.6741907],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_a79c24988cdb024a1e05f52d4d9dac82 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4fddfaf413750c8cbec2a445aaac182d = $(`<div id="html_4fddfaf413750c8cbec2a445aaac182d" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 75.0 m²<br>     <b>Luas Tanah:</b> 120.0 m²<br>     <b>Harga:</b> Rp 1,600,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_a79c24988cdb024a1e05f52d4d9dac82.setContent(html_4fddfaf413750c8cbec2a445aaac182d);
+            
+        
+
+        circle_marker_47ee556b690bbd5edb2cba97e6be89f5.bindPopup(popup_a79c24988cdb024a1e05f52d4d9dac82)
+        ;
+
+        
+    
+    
+            var circle_marker_d42c2488afed106e955502ec18bbbf94 = L.circleMarker(
+                [-6.9387901, 107.6028703],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_f42fb64b87819a0bf6ce99c0958ac608 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4bcc0a549463ffd3dc125e5ee9a1e0c1 = $(`<div id="html_4bcc0a549463ffd3dc125e5ee9a1e0c1" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 1.0<br>     <b>Luas Bangunan:</b> 140.0 m²<br>     <b>Luas Tanah:</b> 70.0 m²<br>     <b>Harga:</b> Rp 1,020,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_f42fb64b87819a0bf6ce99c0958ac608.setContent(html_4bcc0a549463ffd3dc125e5ee9a1e0c1);
+            
+        
+
+        circle_marker_d42c2488afed106e955502ec18bbbf94.bindPopup(popup_f42fb64b87819a0bf6ce99c0958ac608)
+        ;
+
+        
+    
+    
+            var circle_marker_1e4845520b2bc21cbbe6b6443ca1b127 = L.circleMarker(
+                [-6.8111033, 107.6171239],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_2e3222f7a1ceb0c9814c4dca89463029 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_efc53dae7adba676cbe69330434a9a53 = $(`<div id="html_efc53dae7adba676cbe69330434a9a53" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 98.0 m²<br>     <b>Luas Tanah:</b> 120.0 m²<br>     <b>Harga:</b> Rp 1,900,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_2e3222f7a1ceb0c9814c4dca89463029.setContent(html_efc53dae7adba676cbe69330434a9a53);
+            
+        
+
+        circle_marker_1e4845520b2bc21cbbe6b6443ca1b127.bindPopup(popup_2e3222f7a1ceb0c9814c4dca89463029)
+        ;
+
+        
+    
+    
+            var circle_marker_ffcd444390fe3dd99a3b9c020954b08b = L.circleMarker(
+                [-6.9558976, 107.6308915],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_e53f0851a35f9d8361bf6d6c80d3a205 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a6005beaa9bb773c862782f2a1ef66f6 = $(`<div id="html_a6005beaa9bb773c862782f2a1ef66f6" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 5.0<br>     <b>Luas Bangunan:</b> 425.0 m²<br>     <b>Luas Tanah:</b> 278.0 m²<br>     <b>Harga:</b> Rp 6,400,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_e53f0851a35f9d8361bf6d6c80d3a205.setContent(html_a6005beaa9bb773c862782f2a1ef66f6);
+            
+        
+
+        circle_marker_ffcd444390fe3dd99a3b9c020954b08b.bindPopup(popup_e53f0851a35f9d8361bf6d6c80d3a205)
+        ;
+
+        
+    
+    
+            var circle_marker_e181d296ecaabaa5c4e40d3ae43dbe5a = L.circleMarker(
+                [-6.9648801, 107.7559578],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_0ec1fec25c654a1353fa95f4603ae58d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf27be4ef877479e9ce5d1af179c33ec = $(`<div id="html_bf27be4ef877479e9ce5d1af179c33ec" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 150.0 m²<br>     <b>Luas Tanah:</b> 112.0 m²<br>     <b>Harga:</b> Rp 590,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_0ec1fec25c654a1353fa95f4603ae58d.setContent(html_bf27be4ef877479e9ce5d1af179c33ec);
+            
+        
+
+        circle_marker_e181d296ecaabaa5c4e40d3ae43dbe5a.bindPopup(popup_0ec1fec25c654a1353fa95f4603ae58d)
+        ;
+
+        
+    
+    
+            var circle_marker_073fc3b6a43c925f9b5c1a882295a461 = L.circleMarker(
+                [-6.9247499, 107.6462773],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_7a96538123a05e8111570513be4f8aca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ba324e6f08d216b28dc43ca4cef9dd7 = $(`<div id="html_4ba324e6f08d216b28dc43ca4cef9dd7" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 300.0 m²<br>     <b>Luas Tanah:</b> 150.0 m²<br>     <b>Harga:</b> Rp 1,490,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_7a96538123a05e8111570513be4f8aca.setContent(html_4ba324e6f08d216b28dc43ca4cef9dd7);
+            
+        
+
+        circle_marker_073fc3b6a43c925f9b5c1a882295a461.bindPopup(popup_7a96538123a05e8111570513be4f8aca)
+        ;
+
+        
+    
+    
+            var circle_marker_6807b73aedfe4461807a7eb2a42ef4fc = L.circleMarker(
+                [-6.9283041, 107.6902451],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_e7bdc174adbac4445f1c5ff76de04712 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_687189c26598ab7655a9540b56a98350 = $(`<div id="html_687189c26598ab7655a9540b56a98350" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 75.0 m²<br>     <b>Luas Tanah:</b> 133.0 m²<br>     <b>Harga:</b> Rp 899,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_e7bdc174adbac4445f1c5ff76de04712.setContent(html_687189c26598ab7655a9540b56a98350);
+            
+        
+
+        circle_marker_6807b73aedfe4461807a7eb2a42ef4fc.bindPopup(popup_e7bdc174adbac4445f1c5ff76de04712)
+        ;
+
+        
+    
+    
+            var circle_marker_b55e90f5abc1f838db1ef7c0acab5324 = L.circleMarker(
+                [-6.9324362, 107.7044412],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_1e7b8312e8e1a37e63028eb2c17fe8ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f569293c16efe5f2e8b588f7f030cbee = $(`<div id="html_f569293c16efe5f2e8b588f7f030cbee" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 50.0 m²<br>     <b>Luas Tanah:</b> 100.0 m²<br>     <b>Harga:</b> Rp 675,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_1e7b8312e8e1a37e63028eb2c17fe8ac.setContent(html_f569293c16efe5f2e8b588f7f030cbee);
+            
+        
+
+        circle_marker_b55e90f5abc1f838db1ef7c0acab5324.bindPopup(popup_1e7b8312e8e1a37e63028eb2c17fe8ac)
+        ;
+
+        
+    
+    
+            var circle_marker_82590a2067d37591e1ef3ae484d24d27 = L.circleMarker(
+                [-6.94029745, 107.5756827],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_23c01dd1a27df5f1cc0538c2c62279a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eb3867125a861f876970982d1e7bb319 = $(`<div id="html_eb3867125a861f876970982d1e7bb319" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 400.0 m²<br>     <b>Luas Tanah:</b> 242.0 m²<br>     <b>Harga:</b> Rp 7,500,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_23c01dd1a27df5f1cc0538c2c62279a9.setContent(html_eb3867125a861f876970982d1e7bb319);
+            
+        
+
+        circle_marker_82590a2067d37591e1ef3ae484d24d27.bindPopup(popup_23c01dd1a27df5f1cc0538c2c62279a9)
+        ;
+
+        
+    
+    
+            var circle_marker_b9c812e0c14dd0b626446766acd53336 = L.circleMarker(
+                [-6.8437302, 107.508553],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_56d42914e01e98e1abef30e0b205d97b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3cdcdc15737056c4b8d7439ee9723160 = $(`<div id="html_3cdcdc15737056c4b8d7439ee9723160" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 200.0 m²<br>     <b>Luas Tanah:</b> 108.0 m²<br>     <b>Harga:</b> Rp 980,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_56d42914e01e98e1abef30e0b205d97b.setContent(html_3cdcdc15737056c4b8d7439ee9723160);
+            
+        
+
+        circle_marker_b9c812e0c14dd0b626446766acd53336.bindPopup(popup_56d42914e01e98e1abef30e0b205d97b)
+        ;
+
+        
+    
+    
+            var circle_marker_d0f912d18d75ddc93604655ff1bca519 = L.circleMarker(
+                [-6.8957284, 107.6711944],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_31280c2da63e1396c5d4d2687c54f67a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0f1ece34f84ffa58a824413f343c4dc = $(`<div id="html_a0f1ece34f84ffa58a824413f343c4dc" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 95.0 m²<br>     <b>Luas Tanah:</b> 105.0 m²<br>     <b>Harga:</b> Rp 1,100,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_31280c2da63e1396c5d4d2687c54f67a.setContent(html_a0f1ece34f84ffa58a824413f343c4dc);
+            
+        
+
+        circle_marker_d0f912d18d75ddc93604655ff1bca519.bindPopup(popup_31280c2da63e1396c5d4d2687c54f67a)
+        ;
+
+        
+    
+    
+            var circle_marker_7d9bc7c8f5887c683f2feec959502cf3 = L.circleMarker(
+                [-6.7973, 107.5734],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_a4c3edef89601ee987768ae9aae9d35f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74399d9992f122d8043f3b2447c448b1 = $(`<div id="html_74399d9992f122d8043f3b2447c448b1" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 200.0 m²<br>     <b>Luas Tanah:</b> 365.0 m²<br>     <b>Harga:</b> Rp 2,000,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_a4c3edef89601ee987768ae9aae9d35f.setContent(html_74399d9992f122d8043f3b2447c448b1);
+            
+        
+
+        circle_marker_7d9bc7c8f5887c683f2feec959502cf3.bindPopup(popup_a4c3edef89601ee987768ae9aae9d35f)
+        ;
+
+        
+    
+    
+            var circle_marker_c75b5b903662690e793249e6204599ae = L.circleMarker(
+                [-7.0243, 107.5944],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_c2593b934466bfc2ecbfddb224a5daf6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1661275112313a55dedb001f1760a1c8 = $(`<div id="html_1661275112313a55dedb001f1760a1c8" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 60.0 m²<br>     <b>Luas Tanah:</b> 80.0 m²<br>     <b>Harga:</b> Rp 450,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_c2593b934466bfc2ecbfddb224a5daf6.setContent(html_1661275112313a55dedb001f1760a1c8);
+            
+        
+
+        circle_marker_c75b5b903662690e793249e6204599ae.bindPopup(popup_c2593b934466bfc2ecbfddb224a5daf6)
+        ;
+
+        
+    
+    
+            var circle_marker_f65c220f7b35fbb37fd15aee56844e9a = L.circleMarker(
+                [-7.0371224, 107.5633431],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_369fdfa638efe2302eee17e77b4cf9c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf0dcef714677791717fd2eba3d77852 = $(`<div id="html_bf0dcef714677791717fd2eba3d77852" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 40.0 m²<br>     <b>Luas Tanah:</b> 60.0 m²<br>     <b>Harga:</b> Rp 395,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_369fdfa638efe2302eee17e77b4cf9c1.setContent(html_bf0dcef714677791717fd2eba3d77852);
+            
+        
+
+        circle_marker_f65c220f7b35fbb37fd15aee56844e9a.bindPopup(popup_369fdfa638efe2302eee17e77b4cf9c1)
+        ;
+
+        
+    
+    
+            var circle_marker_4f659932b0b714406740115422e14230 = L.circleMarker(
+                [-6.9864403, 107.6241101],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_96a0abfc3724bade3ea98ea8272767da = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_09214d009e5812149c254103e927be7c = $(`<div id="html_09214d009e5812149c254103e927be7c" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 85.0 m²<br>     <b>Luas Tanah:</b> 60.0 m²<br>     <b>Harga:</b> Rp 770,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_96a0abfc3724bade3ea98ea8272767da.setContent(html_09214d009e5812149c254103e927be7c);
+            
+        
+
+        circle_marker_4f659932b0b714406740115422e14230.bindPopup(popup_96a0abfc3724bade3ea98ea8272767da)
+        ;
+
+        
+    
+    
+            var circle_marker_c81064aa4282ad6c3866e7e4f3ed042b = L.circleMarker(
+                [-6.8955094, 107.7377291],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_57b331e14bd8cc1003da2137de22edbe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_652195216e87e3f115144a437c3beb10 = $(`<div id="html_652195216e87e3f115144a437c3beb10" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 60.0 m²<br>     <b>Luas Tanah:</b> 60.0 m²<br>     <b>Harga:</b> Rp 595,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_57b331e14bd8cc1003da2137de22edbe.setContent(html_652195216e87e3f115144a437c3beb10);
+            
+        
+
+        circle_marker_c81064aa4282ad6c3866e7e4f3ed042b.bindPopup(popup_57b331e14bd8cc1003da2137de22edbe)
+        ;
+
+        
+    
+    
+            var circle_marker_f434888568075aa526fa4ee559879f1e = L.circleMarker(
+                [-6.9143889, 107.6170218],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_ea6e5e5661ac0af5f5a43e4f041aa058 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_65ed7bf3d990c34ceac64bb472cbddc6 = $(`<div id="html_65ed7bf3d990c34ceac64bb472cbddc6" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 6.0<br>     <b>Luas Bangunan:</b> 150.0 m²<br>     <b>Luas Tanah:</b> 212.0 m²<br>     <b>Harga:</b> Rp 4,200,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_ea6e5e5661ac0af5f5a43e4f041aa058.setContent(html_65ed7bf3d990c34ceac64bb472cbddc6);
+            
+        
+
+        circle_marker_f434888568075aa526fa4ee559879f1e.bindPopup(popup_ea6e5e5661ac0af5f5a43e4f041aa058)
+        ;
+
+        
+    
+    
+            var circle_marker_0a6567e5aa660179ebf46e2a14979762 = L.circleMarker(
+                [-6.9989393, 107.5099072],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_ef3c9123812c71e17a18307141c92634 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d9b23380a22983dd80e4868cd0702698 = $(`<div id="html_d9b23380a22983dd80e4868cd0702698" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 153.0 m²<br>     <b>Luas Tanah:</b> 196.0 m²<br>     <b>Harga:</b> Rp 1,250,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_ef3c9123812c71e17a18307141c92634.setContent(html_d9b23380a22983dd80e4868cd0702698);
+            
+        
+
+        circle_marker_0a6567e5aa660179ebf46e2a14979762.bindPopup(popup_ef3c9123812c71e17a18307141c92634)
+        ;
+
+        
+    
+    
+            var circle_marker_f34546570c7aa9c1344de25949b6fe86 = L.circleMarker(
+                [-7.1026276, 107.4634807],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_a506e0ca31ca1f2776331682e3b53548 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ed75acd2f3bdfcbaa865af8c5e08ff79 = $(`<div id="html_ed75acd2f3bdfcbaa865af8c5e08ff79" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 396.0 m²<br>     <b>Luas Tanah:</b> 238.0 m²<br>     <b>Harga:</b> Rp 2,000,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_a506e0ca31ca1f2776331682e3b53548.setContent(html_ed75acd2f3bdfcbaa865af8c5e08ff79);
+            
+        
+
+        circle_marker_f34546570c7aa9c1344de25949b6fe86.bindPopup(popup_a506e0ca31ca1f2776331682e3b53548)
+        ;
+
+        
+    
+    
+            var circle_marker_5919a2aa5d8d6127ed0c57b4ab2d29c4 = L.circleMarker(
+                [-6.9172518, 107.4913385],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_ab35da4ea9826420be9c5eeeff6fb6cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_832069761c71fb73cef561a724b191f7 = $(`<div id="html_832069761c71fb73cef561a724b191f7" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 196.0 m²<br>     <b>Luas Tanah:</b> 290.0 m²<br>     <b>Harga:</b> Rp 5,500,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_ab35da4ea9826420be9c5eeeff6fb6cb.setContent(html_832069761c71fb73cef561a724b191f7);
+            
+        
+
+        circle_marker_5919a2aa5d8d6127ed0c57b4ab2d29c4.bindPopup(popup_ab35da4ea9826420be9c5eeeff6fb6cb)
+        ;
+
+        
+    
+    
+            var circle_marker_4dee149df69abce5562c71934aae84e9 = L.circleMarker(
+                [-7.0268685, 107.5167964],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_8cd96371fc4e93ebff7f018963b97913 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d5c25e9887a4dc47df1e1c06d5490dbd = $(`<div id="html_d5c25e9887a4dc47df1e1c06d5490dbd" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 50.0 m²<br>     <b>Luas Tanah:</b> 60.0 m²<br>     <b>Harga:</b> Rp 570,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_8cd96371fc4e93ebff7f018963b97913.setContent(html_d5c25e9887a4dc47df1e1c06d5490dbd);
+            
+        
+
+        circle_marker_4dee149df69abce5562c71934aae84e9.bindPopup(popup_8cd96371fc4e93ebff7f018963b97913)
+        ;
+
+        
+    
+    
+            var circle_marker_0c2ad45410217c2e47b2ac32a8b67fe3 = L.circleMarker(
+                [-7.2303211, 107.65636],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_169ba97c2cfea198415f48e8bc45a118 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_13fcf2026cee6a7e4d21338b9e45c4cf = $(`<div id="html_13fcf2026cee6a7e4d21338b9e45c4cf" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 420.0 m²<br>     <b>Luas Tanah:</b> 240.0 m²<br>     <b>Harga:</b> Rp 5,000,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_169ba97c2cfea198415f48e8bc45a118.setContent(html_13fcf2026cee6a7e4d21338b9e45c4cf);
+            
+        
+
+        circle_marker_0c2ad45410217c2e47b2ac32a8b67fe3.bindPopup(popup_169ba97c2cfea198415f48e8bc45a118)
+        ;
+
+        
+    
+    
+            var circle_marker_a275906cdb679458f99f24d6c2d35863 = L.circleMarker(
+                [-7.0873252, 107.485947],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_a0ea422e41e72d4d3a7eec0bb158edd3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_692db6a8f41ae6a78465658f4330e8fa = $(`<div id="html_692db6a8f41ae6a78465658f4330e8fa" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 200.0 m²<br>     <b>Luas Tanah:</b> 300.0 m²<br>     <b>Harga:</b> Rp 800,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_a0ea422e41e72d4d3a7eec0bb158edd3.setContent(html_692db6a8f41ae6a78465658f4330e8fa);
+            
+        
+
+        circle_marker_a275906cdb679458f99f24d6c2d35863.bindPopup(popup_a0ea422e41e72d4d3a7eec0bb158edd3)
+        ;
+
+        
+    
+    
+            var circle_marker_9c3142cd02a8a4a0dfbae39f2fdf5f4a = L.circleMarker(
+                [-7.0498, 107.7731],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_c1f528a0feb7c3f8540f7fee8480b0a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29cecc260bb42dbbfd00a87e8dad3508 = $(`<div id="html_29cecc260bb42dbbfd00a87e8dad3508" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 360.0 m²<br>     <b>Luas Tanah:</b> 300.0 m²<br>     <b>Harga:</b> Rp 3,900,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_c1f528a0feb7c3f8540f7fee8480b0a8.setContent(html_29cecc260bb42dbbfd00a87e8dad3508);
+            
+        
+
+        circle_marker_9c3142cd02a8a4a0dfbae39f2fdf5f4a.bindPopup(popup_c1f528a0feb7c3f8540f7fee8480b0a8)
+        ;
+
+        
+    
+    
+            var circle_marker_27642bddf926d6b93d6e4eeb0d2c81a0 = L.circleMarker(
+                [-7.0201682, 107.8865797],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_0a099b3515c3a9e2d6c9fd96e3cff47b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_210d20ca05410f8153e0ed0ff8658240 = $(`<div id="html_210d20ca05410f8153e0ed0ff8658240" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 52.0 m²<br>     <b>Luas Tanah:</b> 66.0 m²<br>     <b>Harga:</b> Rp 418,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_0a099b3515c3a9e2d6c9fd96e3cff47b.setContent(html_210d20ca05410f8153e0ed0ff8658240);
+            
+        
+
+        circle_marker_27642bddf926d6b93d6e4eeb0d2c81a0.bindPopup(popup_0a099b3515c3a9e2d6c9fd96e3cff47b)
+        ;
+
+        
+    
+    
+            var circle_marker_6746c2255cbd2bb0fb12147b1998b916 = L.circleMarker(
+                [-7.0495197, 107.7615982],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_fefc600079ca98d6cf20972abfc0b936 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b6f9991e259be5c065a8bb4b21353f7 = $(`<div id="html_1b6f9991e259be5c065a8bb4b21353f7" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 60.0 m²<br>     <b>Luas Tanah:</b> 204.0 m²<br>     <b>Harga:</b> Rp 650,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_fefc600079ca98d6cf20972abfc0b936.setContent(html_1b6f9991e259be5c065a8bb4b21353f7);
+            
+        
+
+        circle_marker_6746c2255cbd2bb0fb12147b1998b916.bindPopup(popup_fefc600079ca98d6cf20972abfc0b936)
+        ;
+
+        
+    
+    
+            var circle_marker_8083588f0b6e8c4043f4198383edb63b = L.circleMarker(
+                [-6.9516043, 107.4586784],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_5cf7a39672d960bb9d2bed2bfc6d2ff3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f645eeaef8f20a11ed2279bad61b47e6 = $(`<div id="html_f645eeaef8f20a11ed2279bad61b47e6" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 40.0 m²<br>     <b>Luas Tanah:</b> 72.0 m²<br>     <b>Harga:</b> Rp 450,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_5cf7a39672d960bb9d2bed2bfc6d2ff3.setContent(html_f645eeaef8f20a11ed2279bad61b47e6);
+            
+        
+
+        circle_marker_8083588f0b6e8c4043f4198383edb63b.bindPopup(popup_5cf7a39672d960bb9d2bed2bfc6d2ff3)
+        ;
+
+        
+    
+    
+            var circle_marker_d1d902b34684c4df6fa910b5e7e1166e = L.circleMarker(
+                [-7.0294449, 107.7102078],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_b15554f159da94d929e353c8f8f0f37c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e5f09c555ec80f82cc52e1c97a8e18c6 = $(`<div id="html_e5f09c555ec80f82cc52e1c97a8e18c6" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 90.0 m²<br>     <b>Luas Tanah:</b> 180.0 m²<br>     <b>Harga:</b> Rp 2,250,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_b15554f159da94d929e353c8f8f0f37c.setContent(html_e5f09c555ec80f82cc52e1c97a8e18c6);
+            
+        
+
+        circle_marker_d1d902b34684c4df6fa910b5e7e1166e.bindPopup(popup_b15554f159da94d929e353c8f8f0f37c)
+        ;
+
+        
+    
+    
+            var circle_marker_91a7bfacd8688f7c043c5af5507adf26 = L.circleMarker(
+                [-7.1039819, 107.5590436],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_4b7cb7f40e3490f49b94bc2f837f8c23 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d45c2b0cfda755ef5d87b1442e4e6d62 = $(`<div id="html_d45c2b0cfda755ef5d87b1442e4e6d62" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 5.0<br>     <b>Luas Bangunan:</b> 144.0 m²<br>     <b>Luas Tanah:</b> 370.0 m²<br>     <b>Harga:</b> Rp 2,420,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_4b7cb7f40e3490f49b94bc2f837f8c23.setContent(html_d45c2b0cfda755ef5d87b1442e4e6d62);
+            
+        
+
+        circle_marker_91a7bfacd8688f7c043c5af5507adf26.bindPopup(popup_4b7cb7f40e3490f49b94bc2f837f8c23)
+        ;
+
+        
+    
+    
+            var circle_marker_b0e6f80e08b6df72abf4c8748a646b4a = L.circleMarker(
+                [-7.0558609, 107.5906736],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_84f4b17f5d91df70ce167c177ec98335 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_249aa97c21ff2427a9a4da24c91b520b = $(`<div id="html_249aa97c21ff2427a9a4da24c91b520b" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 144.0 m²<br>     <b>Luas Tanah:</b> 370.0 m²<br>     <b>Harga:</b> Rp 2,190,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_84f4b17f5d91df70ce167c177ec98335.setContent(html_249aa97c21ff2427a9a4da24c91b520b);
+            
+        
+
+        circle_marker_b0e6f80e08b6df72abf4c8748a646b4a.bindPopup(popup_84f4b17f5d91df70ce167c177ec98335)
+        ;
+
+        
+    
+    
+            var circle_marker_b9320eefc8eb838a5d6000b9f9955190 = L.circleMarker(
+                [-6.9558976, 107.6308915],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_72b9a376faa57a074e01282a8e565b26 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6fdc402596948c9ab55a6eee0cb9e32c = $(`<div id="html_6fdc402596948c9ab55a6eee0cb9e32c" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 150.0 m²<br>     <b>Luas Tanah:</b> 175.0 m²<br>     <b>Harga:</b> Rp 2,650,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_72b9a376faa57a074e01282a8e565b26.setContent(html_6fdc402596948c9ab55a6eee0cb9e32c);
+            
+        
+
+        circle_marker_b9320eefc8eb838a5d6000b9f9955190.bindPopup(popup_72b9a376faa57a074e01282a8e565b26)
+        ;
+
+        
+    
+    
+            var circle_marker_ce211aaf924644d254dc5e8227d6d317 = L.circleMarker(
+                [-7.0183774, 107.6305706],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_6c10eb40fc47bffb8a86e0cb8a041234 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_053134472c19a03411bfb7e3b2eba8d4 = $(`<div id="html_053134472c19a03411bfb7e3b2eba8d4" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 75.0 m²<br>     <b>Luas Tanah:</b> 90.0 m²<br>     <b>Harga:</b> Rp 550,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_6c10eb40fc47bffb8a86e0cb8a041234.setContent(html_053134472c19a03411bfb7e3b2eba8d4);
+            
+        
+
+        circle_marker_ce211aaf924644d254dc5e8227d6d317.bindPopup(popup_6c10eb40fc47bffb8a86e0cb8a041234)
+        ;
+
+        
+    
+    
+            var circle_marker_ad705d8a17a5faa11bd2b2b8a6408234 = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_89ff231f9fe4b6484cf623080eea58dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b32fad476e15d8f61b75e130d0b72a9a = $(`<div id="html_b32fad476e15d8f61b75e130d0b72a9a" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 182.0 m²<br>     <b>Luas Tanah:</b> 204.0 m²<br>     <b>Harga:</b> Rp 1,500,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_89ff231f9fe4b6484cf623080eea58dd.setContent(html_b32fad476e15d8f61b75e130d0b72a9a);
+            
+        
+
+        circle_marker_ad705d8a17a5faa11bd2b2b8a6408234.bindPopup(popup_89ff231f9fe4b6484cf623080eea58dd)
+        ;
+
+        
+    
+    
+            var circle_marker_d896b044d7ed5f407c7b28eaa85a1ec4 = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_b1f96df5641ed09fc78f44587e7a5120 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_413fccc1baf1e6dc60daac3ff6765cab = $(`<div id="html_413fccc1baf1e6dc60daac3ff6765cab" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 129.0 m²<br>     <b>Luas Tanah:</b> 168.0 m²<br>     <b>Harga:</b> Rp 1,420,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_b1f96df5641ed09fc78f44587e7a5120.setContent(html_413fccc1baf1e6dc60daac3ff6765cab);
+            
+        
+
+        circle_marker_d896b044d7ed5f407c7b28eaa85a1ec4.bindPopup(popup_b1f96df5641ed09fc78f44587e7a5120)
+        ;
+
+        
+    
+    
+            var circle_marker_9502f73885e40d56f69d7bed8041da05 = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_a84210b0ee8b7b92e5b5ddb5292e23ce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f45c9e37b05ec96ad8f1aecbe9a55c82 = $(`<div id="html_f45c9e37b05ec96ad8f1aecbe9a55c82" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 65.0 m²<br>     <b>Luas Tanah:</b> 162.0 m²<br>     <b>Harga:</b> Rp 1,500,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_a84210b0ee8b7b92e5b5ddb5292e23ce.setContent(html_f45c9e37b05ec96ad8f1aecbe9a55c82);
+            
+        
+
+        circle_marker_9502f73885e40d56f69d7bed8041da05.bindPopup(popup_a84210b0ee8b7b92e5b5ddb5292e23ce)
+        ;
+
+        
+    
+    
+            var circle_marker_aecaf5ac453b667f80cf537552402021 = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_8a8f701e74e9281fd157de7fc97540a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1dac729db021b7d7d0ff5e5f1efb2633 = $(`<div id="html_1dac729db021b7d7d0ff5e5f1efb2633" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 160.0 m²<br>     <b>Luas Tanah:</b> 105.0 m²<br>     <b>Harga:</b> Rp 1,650,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_8a8f701e74e9281fd157de7fc97540a2.setContent(html_1dac729db021b7d7d0ff5e5f1efb2633);
+            
+        
+
+        circle_marker_aecaf5ac453b667f80cf537552402021.bindPopup(popup_8a8f701e74e9281fd157de7fc97540a2)
+        ;
+
+        
+    
+    
+            var circle_marker_f3cfb0dac457ebe120c002ad889e4c8e = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_0176eb84e95cfc05e6866e50598259c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f2e2cb88fadd78f396f6e045ad9c0388 = $(`<div id="html_f2e2cb88fadd78f396f6e045ad9c0388" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 7.0<br>     <b>Luas Bangunan:</b> 300.0 m²<br>     <b>Luas Tanah:</b> 330.0 m²<br>     <b>Harga:</b> Rp 3,500,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_0176eb84e95cfc05e6866e50598259c4.setContent(html_f2e2cb88fadd78f396f6e045ad9c0388);
+            
+        
+
+        circle_marker_f3cfb0dac457ebe120c002ad889e4c8e.bindPopup(popup_0176eb84e95cfc05e6866e50598259c4)
+        ;
+
+        
+    
+    
+            var circle_marker_987cbdbc317b2370fa634786121070ac = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_7e9bba1ca96259000a86464f4e76194d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_669ac9a9cbb7458a77a66668f77d4ccd = $(`<div id="html_669ac9a9cbb7458a77a66668f77d4ccd" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 70.0 m²<br>     <b>Luas Tanah:</b> 120.0 m²<br>     <b>Harga:</b> Rp 1,400,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_7e9bba1ca96259000a86464f4e76194d.setContent(html_669ac9a9cbb7458a77a66668f77d4ccd);
+            
+        
+
+        circle_marker_987cbdbc317b2370fa634786121070ac.bindPopup(popup_7e9bba1ca96259000a86464f4e76194d)
+        ;
+
+        
+    
+    
+            var circle_marker_66cc619f99bf6d84a6becdf9cf8bdcb4 = L.circleMarker(
+                [-7.0050463, 107.5499739],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_bc2d018a0fb93ef687ad421a704283dc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7508ab64ed84b9ffc5029cf9a4280591 = $(`<div id="html_7508ab64ed84b9ffc5029cf9a4280591" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 88.0 m²<br>     <b>Luas Tanah:</b> 102.0 m²<br>     <b>Harga:</b> Rp 1,300,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_bc2d018a0fb93ef687ad421a704283dc.setContent(html_7508ab64ed84b9ffc5029cf9a4280591);
+            
+        
+
+        circle_marker_66cc619f99bf6d84a6becdf9cf8bdcb4.bindPopup(popup_bc2d018a0fb93ef687ad421a704283dc)
+        ;
+
+        
+    
+    
+            var circle_marker_37d08f07931f306ffc5184b5c9fa51af = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_a61ae2bd24d846d8abc13a7eece27253 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76ece5fa2dc90bd8f5f9bd9d7531974e = $(`<div id="html_76ece5fa2dc90bd8f5f9bd9d7531974e" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 302.0 m²<br>     <b>Luas Tanah:</b> 302.0 m²<br>     <b>Harga:</b> Rp 4,500,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_a61ae2bd24d846d8abc13a7eece27253.setContent(html_76ece5fa2dc90bd8f5f9bd9d7531974e);
+            
+        
+
+        circle_marker_37d08f07931f306ffc5184b5c9fa51af.bindPopup(popup_a61ae2bd24d846d8abc13a7eece27253)
+        ;
+
+        
+    
+    
+            var circle_marker_4ce1fe266f8be4229e493f353e411cc4 = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_ea76477a3374a0ffb2e86f4800959ab8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_79201a828834abaa0703291f94506155 = $(`<div id="html_79201a828834abaa0703291f94506155" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 2.0<br>     <b>Luas Bangunan:</b> 80.0 m²<br>     <b>Luas Tanah:</b> 101.0 m²<br>     <b>Harga:</b> Rp 805,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_ea76477a3374a0ffb2e86f4800959ab8.setContent(html_79201a828834abaa0703291f94506155);
+            
+        
+
+        circle_marker_4ce1fe266f8be4229e493f353e411cc4.bindPopup(popup_ea76477a3374a0ffb2e86f4800959ab8)
+        ;
+
+        
+    
+    
+            var circle_marker_8412de11af83ea68c4e719bf0b0cf61d = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_1771d4c69567b46d6c0d302e10726593 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8403d3507b4c51203fb6a91a0cedc440 = $(`<div id="html_8403d3507b4c51203fb6a91a0cedc440" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 3.0<br>     <b>Luas Bangunan:</b> 94.0 m²<br>     <b>Luas Tanah:</b> 90.0 m²<br>     <b>Harga:</b> Rp 2,100,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_1771d4c69567b46d6c0d302e10726593.setContent(html_8403d3507b4c51203fb6a91a0cedc440);
+            
+        
+
+        circle_marker_8412de11af83ea68c4e719bf0b0cf61d.bindPopup(popup_1771d4c69567b46d6c0d302e10726593)
+        ;
+
+        
+    
+    
+            var circle_marker_2216d37ace275a75cb2b82e7c80be740 = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_e13043f357e9510adeabb603a1c99a9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69616a912ac51a99dc719a86707fe9f9 = $(`<div id="html_69616a912ac51a99dc719a86707fe9f9" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 5.0<br>     <b>Luas Bangunan:</b> 130.0 m²<br>     <b>Luas Tanah:</b> 102.0 m²<br>     <b>Harga:</b> Rp 1,150,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_e13043f357e9510adeabb603a1c99a9f.setContent(html_69616a912ac51a99dc719a86707fe9f9);
+            
+        
+
+        circle_marker_2216d37ace275a75cb2b82e7c80be740.bindPopup(popup_e13043f357e9510adeabb603a1c99a9f)
+        ;
+
+        
+    
+    
+            var circle_marker_9e2e07a717d9dfff95b8e92329fd79ed = L.circleMarker(
+                [-6.9655493, 107.6379256],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5db37dc2e76cc77d958568927da61e8);
+        
+    
+        var popup_a2d446e111399171fa422e070a845a68 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_605a9cb64797d238a7ec7a76b1e98eb4 = $(`<div id="html_605a9cb64797d238a7ec7a76b1e98eb4" style="width: 100.0%; height: 100.0%;">     <b>Bedroom:</b> 4.0<br>     <b>Luas Bangunan:</b> 190.0 m²<br>     <b>Luas Tanah:</b> 144.0 m²<br>     <b>Harga:</b> Rp 1,600,000,000<br>     <b>Kategori:</b> Mahal     </div>`)[0];
+                popup_a2d446e111399171fa422e070a845a68.setContent(html_605a9cb64797d238a7ec7a76b1e98eb4);
+            
+        
+
+        circle_marker_9e2e07a717d9dfff95b8e92329fd79ed.bindPopup(popup_a2d446e111399171fa422e070a845a68)
+        ;
+
+        
+    
+    
+            feature_group_f5db37dc2e76cc77d958568927da61e8.addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+        
+    
+            var layer_control_b83bdf94f8b347535a23be1cc09d0c7c_layers = {
+                base_layers : {
+                    "OpenStreetMap" : tile_layer_fc62fdb0929b5c48fd1039ec39c1da68,
+                },
+                overlays :  {
+                    "Harga Murah" : feature_group_69ed7bc1d9451ca3f9de43d6cd80933d,
+                    "Harga Menengah" : feature_group_035c27189d05047d6e94596db759779e,
+                    "Harga Mahal" : feature_group_f5db37dc2e76cc77d958568927da61e8,
+                },
+            };
+            let layer_control_b83bdf94f8b347535a23be1cc09d0c7c = L.control.layers(
+                layer_control_b83bdf94f8b347535a23be1cc09d0c7c_layers.base_layers,
+                layer_control_b83bdf94f8b347535a23be1cc09d0c7c_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+
+        
+    
+            tile_layer_fc62fdb0929b5c48fd1039ec39c1da68.addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+        
+    
+            feature_group_69ed7bc1d9451ca3f9de43d6cd80933d.addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+        
+    
+            feature_group_035c27189d05047d6e94596db759779e.addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+        
+    
+            feature_group_f5db37dc2e76cc77d958568927da61e8.addTo(map_8eab22c9c85a3e30b116f44c0641069a);
+        
+</script>
+</html>
